@@ -32,10 +32,6 @@ a:hover{color:#6EA8FF}
 .hint{margin-left:auto;font-size:11px;color:#8A9099;display:inline-flex;align-items:center;gap:6px}
 .hint:before{content:"";width:6px;height:6px;border-radius:50%;background:#6EA8FF;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.nav-i{position:relative;overflow:hidden}
-.nav-i .prog{position:absolute;left:0;bottom:0;height:2px;background:#6EA8FF;width:0}
-.app.auto .nav-i.on .prog{animation:prog 10s linear forwards}
-@keyframes prog{from{width:0}to{width:100%}}
 .app{min-height:430px}
 .app-side{flex:0 0 190px;padding:18px 14px;border-right:1px solid #23262B;display:flex;flex-direction:column;gap:2px}
 .app-brand{display:flex;align-items:center;gap:8px;padding:0 8px 16px}.app-brand span{color:#F2F4F6;letter-spacing:3px;font-weight:300}
@@ -130,16 +126,16 @@ b.s{display:block;font-weight:600;color:#F2F4F6;margin-bottom:2px}
     <div class="app auto" style="display: flex">
       <nav class="app-side" aria-label="Meniu demo">
         <div class="app-brand"><img src="assets/rescu-mark.png" alt="" style="width: 22px; height: 22px"><span>rescu</span></div>
-        <button class="nav-i on" data-v="dash">Dashboard<span class="prog"></span></button>
-        <button class="nav-i" data-v="leads">Lead-uri<span class="prog"></span></button>
-        <button class="nav-i" data-v="clients">Clienți<span class="prog"></span></button>
-        <button class="nav-i" data-v="sales">Vânzări<span class="prog"></span></button>
-        <button class="nav-i" data-v="fin">Finanțe<span class="prog"></span></button>
-        <button class="nav-i" data-v="team">Echipă<span class="prog"></span></button>
-        <button class="nav-i" data-v="tasks">Task-uri<span class="prog"></span></button>
-        <button class="nav-i" data-v="cal">Calendar<span class="prog"></span></button>
-        <button class="nav-i" data-v="ads">ADS<span class="prog"></span></button>
-        <button class="nav-i" data-v="docs">Documente<span class="prog"></span></button>
+        <button class="nav-i on" data-v="dash">Dashboard</button>
+        <button class="nav-i" data-v="leads">Lead-uri</button>
+        <button class="nav-i" data-v="clients">Clienți</button>
+        <button class="nav-i" data-v="sales">Vânzări</button>
+        <button class="nav-i" data-v="fin">Finanțe</button>
+        <button class="nav-i" data-v="team">Echipă</button>
+        <button class="nav-i" data-v="tasks">Task-uri</button>
+        <button class="nav-i" data-v="cal">Calendar</button>
+        <button class="nav-i" data-v="ads">ADS</button>
+        <button class="nav-i" data-v="docs">Documente</button>
       </nav>
       <div class="app-main">
 
@@ -409,11 +405,10 @@ function show(b,user){
  btns.forEach(function(x){x.classList.toggle('on',x===b)});
  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.dataset.v===b.dataset.v)});
  if(getComputedStyle(side).flexDirection==='row'){side.scrollTo({left:b.offsetLeft-side.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
- var p=b.querySelector('.prog');if(p){p.style.animation='none';p.offsetWidth;p.style.animation=''}
 }
 var auto=true,visible=false,timer=null;
 function tick(){if(!auto||!visible||document.hidden)return;var i=btns.findIndex(function(x){return x.classList.contains('on')});show(btns[(i+1)%btns.length])}
-function restart(){clearInterval(timer);if(auto){timer=setInterval(tick,10000);var b=document.querySelector('.nav-i.on .prog');if(b){b.style.animation='none';b.offsetWidth;b.style.animation=''}}}
+function restart(){clearInterval(timer);if(auto){timer=setInterval(tick,10000)}}
 btns.forEach(function(b){b.addEventListener('click',function(){auto=false;app.classList.remove('auto');clearInterval(timer);show(b,true)})});
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;restart()}else if(!v){visible=false;clearInterval(timer)}},{threshold:.35}).observe(app)}else{visible=true;restart()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&visible)restart()});
