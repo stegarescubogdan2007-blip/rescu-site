@@ -24,7 +24,14 @@ a:hover{color:#6EA8FF}
 .card{background:#0B0C0F;border:1px solid #23262B;border-radius:10px;padding:10px;font-size:12px;line-height:1.4}
 .pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<style>html{scroll-behavior:smooth}
+@media (max-width:760px){
+ .app-side{display:none!important}
+ [style*="repeat(4, minmax(0, 1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ [style*="repeat(3, minmax(0, 1fr))"]{grid-template-columns:1fr!important}
+ h1{font-size:40px!important} h2{font-size:30px!important}
+ header,section{padding-left:20px!important;padding-right:20px!important}
+}</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #F2F4F6; background: #0B0C0F; width: 100%; min-height: 100vh">
@@ -37,7 +44,7 @@ a:hover{color:#6EA8FF}
   <nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
     <a href="#produs">Produsul</a><a href="#cum">Cum funcționează</a><a href="#module">Module</a><a href="#intrebari">Întrebări</a>
   </nav>
-  <a class="btn btn-main" href="tel:+37300000000">Sună acum</a>
+  <a class="btn btn-main" href="https://wa.me/37368524785?text=Salut!%20Vreau%20o%20consultare%20despre%20Rescu%20OS." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
 </header>
 
 <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; text-align: center">
@@ -45,7 +52,7 @@ a:hover{color:#6EA8FF}
   <h1 class="chrome" style="margin: 0 auto; max-width: 900px; font-size: clamp(44px, 6.5vw, 84px); line-height: 1.04; font-weight: 300; letter-spacing: -1px">Afacerea ta, scoasă din haos.</h1>
   <p style="margin: 24px auto 36px; font-size: 19px; line-height: 1.6; color: #C3C9D0; max-width: 640px">Lead-uri, vânzări, finanțe și echipă într-un singur sistem, construit pe procesul firmei tale. Fără Excel, fără Viber, fără caiet.</p>
   <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
-    <a class="btn btn-main" href="tel:+37300000000">Sună și programează o consultare</a>
+    <a class="btn btn-main" href="https://wa.me/37368524785?text=Salut!%20Vreau%20o%20consultare%20despre%20Rescu%20OS." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Scrie-mi pe WhatsApp</a>
     <a class="btn btn-ghost" href="#produs">Vezi cum arată</a>
   </div>
 </section>
@@ -58,7 +65,7 @@ a:hover{color:#6EA8FF}
       <span style="margin-left: auto; font-size: 11px; color: #6EA8FF; border: 1px solid #2A4A75; border-radius: 999px; padding: 2px 10px">Date demo</span>
     </div>
     <div style="display: flex; flex-wrap: wrap">
-      <div style="flex: 0 0 190px; padding: 18px 14px; border-right: 1px solid #23262B; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8A9099">
+      <div class="app-side" style="flex: 0 0 190px; padding: 18px 14px; border-right: 1px solid #23262B; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8A9099">
         <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px 16px"><img src="assets/rescu-mark.png" alt="" style="width: 22px; height: 22px"><span style="color: #F2F4F6; letter-spacing: 3px; font-weight: 300">rescu</span></div>
         <div style="padding: 8px; border-radius: 8px; background: #16243A; color: #6EA8FF">Dashboard</div>
         <div style="padding: 8px">Lead-uri</div><div style="padding: 8px">Clienți</div><div style="padding: 8px">Vânzări</div><div style="padding: 8px">Finanțe</div><div style="padding: 8px">Echipă</div><div style="padding: 8px">Task-uri</div><div style="padding: 8px">ADS</div><div style="padding: 8px">Documente</div>
@@ -181,14 +188,14 @@ a:hover{color:#6EA8FF}
 <section id="contact" style="background: #0F1114; border-top: 1px solid #1C1F23">
   <div style="max-width: 900px; margin: 0 auto; padding: 112px 32px; text-align: center">
     <h2 class="chrome" style="margin: 0 0 16px; font-size: clamp(36px, 5vw, 56px); font-weight: 300; line-height: 1.1">Hai să vedem cum arată firma ta într-un singur ecran.</h2>
-    <p style="margin: 0 auto 36px; max-width: 560px; font-size: 18px; color: #C3C9D0; line-height: 1.6">Sună-ne și programăm o consultare gratuită. Îți arătăm sistemul cu exemple din domeniul tău.</p>
-    <a class="btn btn-main" href="tel:+37300000000" style="min-height: 60px; padding: 0 36px; font-size: 18px">Sună acum · [numărul tău]</a>
+    <p style="margin: 0 auto 36px; max-width: 560px; font-size: 18px; color: #C3C9D0; line-height: 1.6">Scrie-ne pe WhatsApp și programăm o consultare gratuită. Îți arătăm sistemul cu exemple din domeniul tău.</p>
+    <a class="btn btn-main" href="https://wa.me/37368524785?text=Salut!%20Vreau%20o%20consultare%20despre%20Rescu%20OS." target="_blank" rel="noopener" style="min-height: 60px; padding: 0 36px; font-size: 18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Scrie-mi pe WhatsApp</a>
   </div>
 </section>
 
 <footer style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #8A9099">
   <span>© 2026 Rescu Systems · rescuos.com</span>
-  <span>[numărul tău] · Chișinău</span>
+  <span><a href="https://wa.me/37368524785?text=Salut!%20Vreau%20o%20consultare%20despre%20Rescu%20OS." target="_blank" rel="noopener">WhatsApp: +373 68 524 785</a> · Chișinău</span>
 </footer>
 
 </div>
