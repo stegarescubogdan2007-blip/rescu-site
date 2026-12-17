@@ -25,8 +25,55 @@ a:hover{color:#6EA8FF}
 .pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px}
 </style>
 <style>html{scroll-behavior:smooth}
+.app{min-height:430px}
+.app-side{flex:0 0 190px;padding:18px 14px;border-right:1px solid #23262B;display:flex;flex-direction:column;gap:2px}
+.app-brand{display:flex;align-items:center;gap:8px;padding:0 8px 16px}.app-brand span{color:#F2F4F6;letter-spacing:3px;font-weight:300}
+.nav-i{all:unset;cursor:pointer;padding:8px;border-radius:8px;font-size:13px;color:#8A9099;white-space:nowrap;transition:background .15s,color .15s}
+.nav-i:hover{background:#1C1F23;color:#F2F4F6}.nav-i.on{background:#16243A;color:#6EA8FF}
+.nav-i:focus-visible{outline:2px solid #6EA8FF;outline-offset:1px}
+.app-main{flex:1 1 auto;min-width:0;padding:20px}
+.view{display:none;flex-direction:column;gap:14px;animation:fadein .25s ease}.view.on{display:flex}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.v-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;font-weight:600}
+.v-head .muted,.v-head .tag{font-size:12px;font-weight:400}
+.tag{color:#6EA8FF;border:1px solid #2A4A75;border-radius:999px;padding:3px 10px}
+.muted{color:#8A9099}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.card.k{padding:14px;display:flex;flex-direction:column;gap:4px}.card.k b{font-size:24px;font-weight:600;margin:2px 0}
+.list{display:flex;flex-direction:column;gap:10px}.card.list{padding:14px}
+b.s{display:block;font-weight:600;color:#F2F4F6;margin-bottom:2px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px}.bars i{flex:1;background:#2A2E33;border-radius:4px}.bars i.hi{background:#6EA8FF}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.col{display:flex;flex-direction:column;gap:8px;background:#111316;border-radius:10px;padding:10px;font-size:12px}
+.tbl{padding:0;font-size:13px}.tr{display:grid;grid-template-columns:2fr 1.2fr 1.4fr 1fr;padding:11px 14px;border-bottom:1px solid #23262B;gap:8px}.tr:last-child{border-bottom:0}
+.tr.th{color:#8A9099;font-size:12px}.tr .r{text-align:right}
+[data-v="fin"] .tr{grid-template-columns:2fr 1fr 1fr}
+[data-v="ads"] .tr{grid-template-columns:2fr 1fr .8fr 1fr}
+.bar-row{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:10px}.bar-row div{height:8px;background:#23262B;border-radius:9px}.bar-row i{display:block;height:100%;background:#6EA8FF;border-radius:9px}.bar-row span:last-child{text-align:right}
+.av{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#3A3F46;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.person,.doc{display:flex;align-items:center;gap:12px;padding:14px}.person>div,.doc>div{flex:1;min-width:0}.person .muted,.doc .muted{font-size:12px}
+.trow{display:flex;align-items:center;gap:12px;padding:12px;font-size:13px}.trow .t{flex:1}
+.fi{font-size:20px;color:#6EA8FF}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{background:#111316;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;min-height:220px}
+.day.today{outline:1px solid #2A4A75}
+.ev{background:#16243A;color:#CFE0FF;border-left:3px solid #6EA8FF;border-radius:6px;padding:7px 8px;line-height:1.35}
+.ev.g{background:#1E3A2E;color:#CDEBDD;border-color:#7FC8A9}.ev.b{background:#3A2F22;color:#F3DCC2;border-color:#E5A46B}
+
 @media (max-width:760px){
- .app-side{display:none!important}
+ .app{flex-direction:column}
+ .app-side{flex:none;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #23262B;padding:10px;gap:6px;scrollbar-width:none}
+ .app-side::-webkit-scrollbar{display:none}
+ .app-brand{display:none}
+ .nav-i{padding:8px 12px;background:#1C1F23}
+ .app-main{padding:14px}
+ .g4,.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g3{grid-template-columns:1fr}
+ .cal{grid-template-columns:1fr}.day{min-height:0}
+ .tr{grid-template-columns:1.6fr 1fr!important;row-gap:2px}.tr span:not(:first-child):not(:last-child){display:none}.tr span:last-child{text-align:right}
+ .card.k b{font-size:20px}
+ .trow{flex-wrap:wrap}.trow .t{flex-basis:calc(100% - 42px)}
  [style*="repeat(4, minmax(0, 1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  [style*="repeat(3, minmax(0, 1fr))"]{grid-template-columns:1fr!important}
  h1{font-size:40px!important} h2{font-size:30px!important}
@@ -64,32 +111,155 @@ a:hover{color:#6EA8FF}
       <span style="margin-left: 12px; font-size: 12px; color: #8A9099">firma-ta.rescuos.com</span>
       <span style="margin-left: auto; font-size: 11px; color: #6EA8FF; border: 1px solid #2A4A75; border-radius: 999px; padding: 2px 10px">Date demo</span>
     </div>
-    <div style="display: flex; flex-wrap: wrap">
-      <div class="app-side" style="flex: 0 0 190px; padding: 18px 14px; border-right: 1px solid #23262B; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8A9099">
-        <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px 16px"><img src="assets/rescu-mark.png" alt="" style="width: 22px; height: 22px"><span style="color: #F2F4F6; letter-spacing: 3px; font-weight: 300">rescu</span></div>
-        <div style="padding: 8px; border-radius: 8px; background: #16243A; color: #6EA8FF">Dashboard</div>
-        <div style="padding: 8px">Lead-uri</div><div style="padding: 8px">Clienți</div><div style="padding: 8px">Vânzări</div><div style="padding: 8px">Finanțe</div><div style="padding: 8px">Echipă</div><div style="padding: 8px">Task-uri</div><div style="padding: 8px">ADS</div><div style="padding: 8px">Documente</div>
-      </div>
-      <div style="flex: 1 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 600">Bună dimineața, Ana</span><span style="font-size: 12px; color: #8A9099">Decembrie 2026</span></div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
-          <div class="card" style="padding: 14px"><div style="color: #8A9099">Încasări</div><div style="font-size: 24px; font-weight: 600; margin-top: 6px">18.450 €</div><div style="color: #7FC8A9; margin-top: 4px">+12% față de noiembrie</div></div>
-          <div class="card" style="padding: 14px"><div style="color: #8A9099">Lead-uri noi</div><div style="font-size: 24px; font-weight: 600; margin-top: 6px">126</div><div style="color: #8A9099; margin-top: 4px">34 din Instagram</div></div>
-          <div class="card" style="padding: 14px"><div style="color: #8A9099">Profit net</div><div style="font-size: 24px; font-weight: 600; margin-top: 6px">6.320 €</div><div style="color: #8A9099; margin-top: 4px">după salarii și ADS</div></div>
-          <div class="card" style="padding: 14px"><div style="color: #8A9099">De încasat</div><div style="font-size: 24px; font-weight: 600; margin-top: 6px">2.140 €</div><div style="color: #E5A46B; margin-top: 4px">3 rate întârziate</div></div>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px">
-          <div class="card" style="flex: 2 1 320px; padding: 14px">
-            <div style="color: #8A9099; margin-bottom: 12px">Încasări pe luni</div>
-            <div style="display: flex; align-items: flex-end; gap: 10px; height: 120px">
-              <div style="flex: 1; height: 45%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 52%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 48%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 63%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 70%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 66%; background: #2A2E33; border-radius: 4px"></div><div style="flex: 1; height: 81%; background: #3A3F46; border-radius: 4px"></div><div style="flex: 1; height: 92%; background: #6EA8FF; border-radius: 4px"></div>
+    <div class="app" style="display: flex">
+      <nav class="app-side" aria-label="Meniu demo">
+        <div class="app-brand"><img src="assets/rescu-mark.png" alt="" style="width: 22px; height: 22px"><span>rescu</span></div>
+        <button class="nav-i on" data-v="dash">Dashboard</button>
+        <button class="nav-i" data-v="leads">Lead-uri</button>
+        <button class="nav-i" data-v="clients">Clienți</button>
+        <button class="nav-i" data-v="sales">Vânzări</button>
+        <button class="nav-i" data-v="fin">Finanțe</button>
+        <button class="nav-i" data-v="team">Echipă</button>
+        <button class="nav-i" data-v="tasks">Task-uri</button>
+        <button class="nav-i" data-v="cal">Calendar</button>
+        <button class="nav-i" data-v="ads">ADS</button>
+        <button class="nav-i" data-v="docs">Documente</button>
+      </nav>
+      <div class="app-main">
+
+        <div class="view on" data-v="dash">
+          <div class="v-head"><span>Bună dimineața, Ana</span><span class="muted">Decembrie 2026</span></div>
+          <div class="g4">
+            <div class="card k"><div class="muted">Încasări</div><b>18.450 €</b><div style="color:#7FC8A9">+12% față de noiembrie</div></div>
+            <div class="card k"><div class="muted">Lead-uri noi</div><b>126</b><div class="muted">34 din Instagram</div></div>
+            <div class="card k"><div class="muted">Profit net</div><b>6.320 €</b><div class="muted">după salarii și ADS</div></div>
+            <div class="card k"><div class="muted">De încasat</div><b>2.140 €</b><div style="color:#E5A46B">3 rate întârziate</div></div>
+          </div>
+          <div class="row">
+            <div class="card" style="flex: 2 1 320px; padding: 14px">
+              <div class="muted" style="margin-bottom: 12px">Încasări pe luni</div>
+              <div class="bars"><i style="height:45%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:82%"></i><i class="hi" style="height:94%"></i></div>
+            </div>
+            <div class="card list" style="flex: 1 1 220px">
+              <div class="muted">De făcut azi</div>
+              <div>Sună Maria P. – Apel 2</div><div>Trimite oferta către Dental Plus</div><div>Plată salarii – 15 dec.</div><div>Raport ADS săptămânal</div>
             </div>
           </div>
-          <div class="card" style="flex: 1 1 220px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-            <div style="color: #8A9099">De făcut azi</div>
-            <div>Sună Maria P. – Apel 2</div><div>Trimite oferta către Dental Plus</div><div>Plată salarii – 15 dec.</div><div>Raport ADS săptămânal</div>
+        </div>
+
+        <div class="view" data-v="leads">
+          <div class="v-head"><span>Lead-uri</span><span class="tag">+ Lead nou</span></div>
+          <div class="kanban">
+            <div class="col"><div class="muted">Mesaje · 12</div><div class="card"><b class="s">Maria P.</b>Pachet Standard · Instagram</div><div class="card"><b class="s">Ion C.</b>Consultanță · Site</div><div class="card"><b class="s">Elena R.</b>Pachet Standard · TikTok</div></div>
+            <div class="col"><div class="muted">Apel 1 · 7</div><div class="card"><b class="s">Andrei M.</b>Pachet Premium · recomandare</div><div class="card"><b class="s">Diana S.</b>Abonament anual · Facebook</div></div>
+            <div class="col"><div class="muted">Apel 2 · 4</div><div class="card"><b class="s">Victor L.</b>Pachet Standard · Instagram</div><div class="card"><b class="s">Olga D.</b>Consultanță · Site</div></div>
+            <div class="col"><div class="muted" style="color:#6EA8FF">Vândut · 9</div><div class="card"><b class="s">Cristina B.</b>Pachet Premium · 650 €</div><div class="card"><b class="s">Mihai T.</b>Pachet Standard · 240 €</div></div>
           </div>
         </div>
+
+        <div class="view" data-v="clients">
+          <div class="v-head"><span>Clienți</span><span class="muted">248 clienți activi</span></div>
+          <div class="card tbl">
+            <div class="tr th"><span>Nume</span><span>Telefon</span><span>Ultima achiziție</span><span class="r">Total</span></div>
+            <div class="tr"><span>Cristina Bodiu</span><span class="muted">069 •• •• 12</span><span class="muted">Pachet Premium</span><span class="r">1.950 €</span></div>
+            <div class="tr"><span>Mihai Turcan</span><span class="muted">078 •• •• 40</span><span class="muted">Pachet Standard</span><span class="r">720 €</span></div>
+            <div class="tr"><span>Dental Plus SRL</span><span class="muted">022 •• •• 18</span><span class="muted">Abonament anual</span><span class="r">3.400 €</span></div>
+            <div class="tr"><span>Natalia Rusu</span><span class="muted">060 •• •• 77</span><span class="muted">Consultanță</span><span class="r">180 €</span></div>
+            <div class="tr"><span>AutoLux Grup</span><span class="muted">022 •• •• 93</span><span class="muted">Pachet Premium</span><span class="r">2.600 €</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="sales">
+          <div class="v-head"><span>Vânzări</span><span class="muted">Decembrie 2026</span></div>
+          <div class="g4">
+            <div class="card k"><div class="muted">Vânzări luna asta</div><b>42</b></div>
+            <div class="card k"><div class="muted">Valoare</div><b>18.450 €</b></div>
+            <div class="card k"><div class="muted">Rată de conversie</div><b>33%</b></div>
+            <div class="card k"><div class="muted">Bon mediu</div><b>439 €</b></div>
+          </div>
+          <div class="card list"><div class="muted">Top vânzători</div>
+            <div class="bar-row"><span>Ana N.</span><div><i style="width:86%"></i></div><span>7.900 €</span></div>
+            <div class="bar-row"><span>Dan S.</span><div><i style="width:64%"></i></div><span>5.850 €</span></div>
+            <div class="bar-row"><span>Mara V.</span><div><i style="width:51%"></i></div><span>4.700 €</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="fin">
+          <div class="v-head"><span>Finanțe</span><span class="muted">Decembrie 2026</span></div>
+          <div class="g3">
+            <div class="card k"><div class="muted">Venituri</div><b>18.450 €</b></div>
+            <div class="card k"><div class="muted">Cheltuieli</div><b>12.130 €</b></div>
+            <div class="card k"><div class="muted">Profit</div><b style="color:#7FC8A9">6.320 €</b></div>
+          </div>
+          <div class="card tbl">
+            <div class="tr th"><span>Cheltuială</span><span>Categorie</span><span class="r">Sumă</span></div>
+            <div class="tr"><span>Salarii decembrie</span><span class="muted">Echipă</span><span class="r">7.200 €</span></div>
+            <div class="tr"><span>Campanie Instagram</span><span class="muted">ADS</span><span class="r">1.850 €</span></div>
+            <div class="tr"><span>Chirie birou</span><span class="muted">Spațiu</span><span class="r">1.400 €</span></div>
+            <div class="tr"><span>Furnizori</span><span class="muted">Operațional</span><span class="r">680 €</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="team">
+          <div class="v-head"><span>Echipă</span><span class="muted">6 angajați</span></div>
+          <div class="g3">
+            <div class="card person"><span class="av">AN</span><div><b class="s">Ana Neagu</b><span class="muted">Manager vânzări</span></div><span class="pill" style="background:#16243A;color:#6EA8FF">KPI 112%</span></div>
+            <div class="card person"><span class="av">DS</span><div><b class="s">Dan Sârbu</b><span class="muted">Vânzări</span></div><span class="pill" style="background:#16243A;color:#6EA8FF">KPI 94%</span></div>
+            <div class="card person"><span class="av">MV</span><div><b class="s">Mara Vlad</b><span class="muted">Marketing</span></div><span class="pill" style="background:#16243A;color:#6EA8FF">KPI 101%</span></div>
+            <div class="card person"><span class="av">IP</span><div><b class="s">Ion Popa</b><span class="muted">Operațiuni</span></div><span class="pill" style="background:#2A2E33;color:#C3C9D0">Concediu</span></div>
+            <div class="card person"><span class="av">LG</span><div><b class="s">Lilia Gore</b><span class="muted">Contabilitate</span></div><span class="pill" style="background:#16243A;color:#6EA8FF">KPI 98%</span></div>
+            <div class="card person"><span class="av">VC</span><div><b class="s">Victor Cebotari</b><span class="muted">Suport clienți</span></div><span class="pill" style="background:#16243A;color:#6EA8FF">KPI 105%</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="tasks">
+          <div class="v-head"><span>Task-uri</span><span class="tag">+ Task nou</span></div>
+          <div class="list">
+            <div class="card trow"><span class="av">AN</span><span class="t">Pregătește oferta pentru clientul nou</span><span class="muted">20 dec.</span><span class="pill" style="background:#16243A;color:#6EA8FF">În lucru</span></div>
+            <div class="card trow"><span class="av">DS</span><span class="t">Sună lead-urile din campania de iarnă</span><span class="muted">Azi</span><span class="pill" style="background:#4A3A28;color:#F0C79A">Urgent</span></div>
+            <div class="card trow"><span class="av">MV</span><span class="t">Filmează 3 Reels pentru campania de iarnă</span><span class="muted">22 dec.</span><span class="pill" style="background:#2A2E33;color:#C3C9D0">De făcut</span></div>
+            <div class="card trow"><span class="av">AN</span><span class="t">Trimite contractele semnate</span><span class="muted">15 dec.</span><span class="pill" style="background:#1E3A2E;color:#7FC8A9">Gata</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="cal">
+          <div class="v-head"><span>Calendar</span><span class="muted">15 – 19 decembrie</span></div>
+          <div class="cal">
+            <div class="day"><div class="muted">Lun 15</div><div class="ev">10:00 · Consultare Dental Plus</div><div class="ev b">15:00 · Plată salarii</div></div>
+            <div class="day"><div class="muted">Mar 16</div><div class="ev">09:30 · Ședință echipă</div><div class="ev g">14:00 · Demo AutoLux</div></div>
+            <div class="day today"><div style="color:#6EA8FF">Mie 17 · azi</div><div class="ev">11:00 · Apel Maria P.</div><div class="ev g">13:00 · Întâlnire Andrei M.</div><div class="ev b">17:00 · Raport ADS</div></div>
+            <div class="day"><div class="muted">Joi 18</div><div class="ev">10:00 · Filmare Reels</div></div>
+            <div class="day"><div class="muted">Vin 19</div><div class="ev g">12:00 · Semnare contract</div><div class="ev">16:00 · Training echipă</div></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="ads">
+          <div class="v-head"><span>ADS</span><span class="muted">Decembrie 2026</span></div>
+          <div class="g3">
+            <div class="card k"><div class="muted">Buget cheltuit</div><b>1.850 €</b></div>
+            <div class="card k"><div class="muted">Lead-uri din ADS</div><b>94</b></div>
+            <div class="card k"><div class="muted">Cost per lead</div><b style="color:#7FC8A9">19,70 €</b></div>
+          </div>
+          <div class="card tbl">
+            <div class="tr th"><span>Campanie</span><span>Platformă</span><span>Lead-uri</span><span class="r">Cost/lead</span></div>
+            <div class="tr"><span>Iarnă – Pachet Standard</span><span class="muted">Instagram</span><span class="muted">48</span><span class="r">16,40 €</span></div>
+            <div class="tr"><span>Retargeting site</span><span class="muted">Facebook</span><span class="muted">27</span><span class="r">21,10 €</span></div>
+            <div class="tr"><span>Video testimoniale</span><span class="muted">TikTok</span><span class="muted">19</span><span class="r">26,30 €</span></div>
+          </div>
+        </div>
+
+        <div class="view" data-v="docs">
+          <div class="v-head"><span>Documente</span><span class="tag">+ Încarcă</span></div>
+          <div class="g3">
+            <div class="card doc"><span class="fi">▣</span><div><b class="s">Contracte clienți</b><span class="muted">36 fișiere</span></div></div>
+            <div class="card doc"><span class="fi">▣</span><div><b class="s">Oferte comerciale</b><span class="muted">18 fișiere</span></div></div>
+            <div class="card doc"><span class="fi">▣</span><div><b class="s">Proceduri (SOP)</b><span class="muted">12 documente</span></div></div>
+            <div class="card doc"><span class="fi">▤</span><div><b class="s">Regulament intern.pdf</b><span class="muted">actualizat 2 dec.</span></div></div>
+            <div class="card doc"><span class="fi">▤</span><div><b class="s">Script vânzări.docx</b><span class="muted">actualizat 10 dec.</span></div></div>
+            <div class="card doc"><span class="fi">▤</span><div><b class="s">Facturi noiembrie.xlsx</b><span class="muted">actualizat 1 dec.</span></div></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -155,7 +325,7 @@ a:hover{color:#6EA8FF}
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px">
     <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 300">Cum funcționează</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-      <div><div style="font-size: 56px; font-weight: 300; color: #6EA8FF">01</div><h3 style="margin: 8px 0 10px; font-size: 20px; font-weight: 600">Consultare gratuită</h3><p style="margin: 0; color: #C3C9D0; line-height: 1.6">Ne suni și programăm o întâlnire. Ne arăți cum lucrați acum și alegem împreună modulele de care ai nevoie.</p></div>
+      <div><div style="font-size: 56px; font-weight: 300; color: #6EA8FF">01</div><h3 style="margin: 8px 0 10px; font-size: 20px; font-weight: 600">Consultare gratuită</h3><p style="margin: 0; color: #C3C9D0; line-height: 1.6">Ne scrii pe WhatsApp și programăm o întâlnire. Ne arăți cum lucrați acum și alegem împreună modulele de care ai nevoie.</p></div>
       <div><div style="font-size: 56px; font-weight: 300; color: #6EA8FF">02</div><h3 style="margin: 8px 0 10px; font-size: 20px; font-weight: 600">Construim totul în 2 luni</h3><p style="margin: 0; color: #C3C9D0; line-height: 1.6">Sistemul primește logo-ul, culorile și etapele firmei tale. Îți mutăm clienții și datele din Excel.</p></div>
       <div><div style="font-size: 56px; font-weight: 300; color: #6EA8FF">03</div><h3 style="margin: 8px 0 10px; font-size: 20px; font-weight: 600">Lucrezi din prima zi</h3><p style="margin: 0; color: #C3C9D0; line-height: 1.6">Training pentru echipă, hosting și backup zilnic incluse. Tu te ocupi de afacere, nu de tabele.</p></div>
     </div>
@@ -199,5 +369,13 @@ a:hover{color:#6EA8FF}
 </footer>
 
 </div>
+<script>
+document.querySelectorAll('.nav-i').forEach(function(b){b.addEventListener('click',function(){
+ var v=b.dataset.v;
+ document.querySelectorAll('.nav-i').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
+ if(window.innerWidth<=760){b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+})});
+</script>
 </body>
 </html>
